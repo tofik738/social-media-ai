@@ -1,0 +1,9 @@
+{
+  "name": "social-media-ai",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Social Media AI creator workspace with secure Gemini API backend",
+  "engines": {
+    "node": ">=20"
+  }
+}
