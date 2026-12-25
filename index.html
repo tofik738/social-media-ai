@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Social Media AI — Creator Workspace</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#142033;--muted:#68758a;--line:#e5eaf2;--blue:#4169f5;--blue2:#6c83ff;--nav:#101827;--green:#16a36a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{min-height:100vh}.topbar{height:70px;background:var(--nav);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1180px)/2));position:sticky;top:0;z-index:5}.brand{display:flex;gap:11px;align-items:center;font-weight:750;font-size:18px;letter-spacing:-.3px}.logo{height:36px;width:36px;border-radius:11px;background:linear-gradient(135deg,#6684ff,#3858e9);display:grid;place-items:center;font-size:20px}.toplinks{display:flex;gap:22px;align-items:center}.toplinks a{color:#c8d2e3;text-decoration:none;font-size:13px}.toplinks a:hover{color:#fff}.top-cta{border:0;background:#fff;color:#1c2a43;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13px}
+main{max-width:1180px;margin:auto;padding:34px 20px 70px}.hero{background:linear-gradient(115deg,#182849,#263f79 60%,#4d65cb);border-radius:22px;padding:38px 40px;color:white;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;overflow:hidden;position:relative}.eyebrow{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:#c4d2ff;font-weight:800}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-1.6px;margin:12px 0}.hero p{color:#d5def4;max-width:560px;margin:0 0 22px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.primary,.secondary{border:0;border-radius:10px;padding:12px 17px;font-weight:750}.primary{background:white;color:#203665}.secondary{background:#ffffff1c;color:#fff;border:1px solid #ffffff4a}.hero-art{display:grid;place-items:center;min-height:180px}.orbit{width:190px;height:190px;border-radius:50%;border:1px solid #ffffff42;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#ffffff20,transparent 68%)}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #ffffff30;border-radius:50%;inset:22px}.orbit:after{inset:46px}.orbit span{font-size:66px;z-index:1}.float{position:absolute;background:#fff;color:#24385f;border-radius:10px;padding:7px 10px;font-size:11px;font-weight:800;box-shadow:0 8px 25px #10182733}.f1{top:22px;right:-12px}.f2{bottom:25px;left:-18px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:32px 0 15px}.section-head h2{font-size:21px;margin:0;letter-spacing:-.5px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.pill{font-size:11px;background:#e9efff;color:#3658d9;padding:5px 9px;border-radius:20px;font-weight:800}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tool{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;text-align:left;transition:.18s;box-shadow:0 2px 8px #1b315009}.tool:hover,.tool.active{border-color:#9aabff;box-shadow:0 8px 25px #3559d51a;transform:translateY(-2px)}.tool-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:#edf1ff;margin-bottom:12px}.tool h3{margin:0 0 4px;font-size:15px}.tool p{margin:0;color:var(--muted);font-size:12px}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.panel h3{margin:0 0 5px;font-size:16px}.sub{color:var(--muted);font-size:12px;margin:0 0 17px}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #dce3ed;border-radius:9px;padding:11px 12px;background:#fbfcfe;color:var(--ink);outline:none}.field textarea{min-height:115px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#7890ff;box-shadow:0 0 0 3px #4169f51a}.generate{width:100%;border:0;border-radius:10px;padding:12px;background:var(--blue);color:#fff;font-weight:800}.generate:hover{background:#3156e8}.output{background:#f8faff;border:1px dashed #cbd5e8;border-radius:10px;min-height:188px;padding:14px;white-space:pre-wrap;color:#26354e;font-size:13px}.output.empty{color:#8a96a9;display:grid;place-items:center;text-align:center}.output-actions{display:flex;justify-content:flex-end;margin-top:10px}.small-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:700;color:#33425d}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:17px;background:#fff;border:1px solid var(--line);border-radius:14px}.feature b{display:block;margin:8px 0 3px}.feature p{margin:0;color:var(--muted);font-size:12px}.notice{margin-top:22px;padding:13px 15px;background:#fff8e8;border:1px solid #f5e2b5;color:#72541b;border-radius:11px;font-size:12px}.footer{border-top:1px solid var(--line);margin-top:38px;padding-top:20px;color:#7a8799;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.topbar{height:62px;padding:0 16px}.toplinks a{display:none}main{padding:20px 14px 45px}.hero{padding:26px 22px;grid-template-columns:1fr}.hero-art{display:none}.tools{grid-template-columns:repeat(2,1fr);gap:10px}.tool{padding:14px}.workspace{grid-template-columns:1fr}.features{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.hero h1{font-size:34px}}
+@media(max-width:380px){.tools{grid-template-columns:1fr}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="brand"><div class="logo">✦</div>Social Media AI</div>
+  <nav class="toplinks"><a href="#tools">AI Tools</a><a href="#workspace">Workspace</a><a href="#features">Features</a><button class="top-cta" onclick="document.querySelector('#workspace').scrollIntoView({behavior:'smooth'})">Open Workspace</button></nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Your creator workspace</div>
+      <h1>Create better content.<br>Grow with clarity.</h1>
+      <p>One simple workspace for social media ideas, video scripts, captions, hashtags and creator guidance.</p>
+      <div class="hero-actions"><button class="primary" onclick="document.querySelector('#workspace').scrollIntoView({behavior:'smooth'})">Start creating&nbsp; →</button><button class="secondary" onclick="document.querySelector('#tools').scrollIntoView({behavior:'smooth'})">Explore AI tools</button></div>
+    </div>
+    <div class="hero-art"><div class="orbit"><span>✦</span><i class="float f1">CONTENT IDEAS</i><i class="float f2">CREATOR AI</i></div></div>
+  </section>
+
+  <div class="section-head" id="tools"><div><h2>Explore AI tools</h2><p>Choose a tool to get started.</p></div><span class="pill">11 SOCIAL PLATFORMS + 11 CREATOR TOOLS</span></div>
+  <section class="tools">
+    <button class="tool active" data-tool="youtube"><div class="tool-icon">▶</div><h3>YouTube</h3><p>Videos, Shorts, titles and descriptions</p></button>
+    <button class="tool" data-tool="facebook"><div class="tool-icon">f</div><h3>Facebook</h3><p>Posts, Reels, pages and captions</p></button>
+    <button class="tool" data-tool="instagram"><div class="tool-icon">◎</div><h3>Instagram</h3><p>Reels, Stories, captions and bio</p></button>
+    <button class="tool" data-tool="tiktok"><div class="tool-icon">♪</div><h3>TikTok</h3><p>Short-video hooks and trends</p></button>
+    <button class="tool" data-tool="x"><div class="tool-icon">𝕏</div><h3>X (Twitter)</h3><p>Posts, threads and profile bio</p></button>
+    <button class="tool" data-tool="linkedin"><div class="tool-icon">in</div><h3>LinkedIn</h3><p>Professional posts and career content</p></button>
+    <button class="tool" data-tool="pinterest"><div class="tool-icon">P</div><h3>Pinterest</h3><p>Pin titles, descriptions and ideas</p></button>
+    <button class="tool" data-tool="snapchat"><div class="tool-icon">👻</div><h3>Snapchat</h3><p>Spotlight ideas and Story captions</p></button>
+    <button class="tool" data-tool="threads"><div class="tool-icon">＠</div><h3>Threads</h3><p>Conversation starters and text posts</p></button>
+    <button class="tool" data-tool="telegram"><div class="tool-icon">➤</div><h3>Telegram</h3><p>Channel posts and announcements</p></button>
+    <button class="tool" data-tool="whatsapp"><div class="tool-icon">◉</div><h3>WhatsApp</h3><p>Business updates and broadcast drafts</p></button>
+    <button class="tool" data-tool="script"><div class="tool-icon">▤</div><h3>Video Script Writer</h3><p>Short-form video scripts and hooks</p></button>
+    <button class="tool" data-tool="hashtags"><div class="tool-icon">#</div><h3>Hashtag Generator</h3><p>Relevant hashtag suggestions</p></button>
+    <button class="tool" data-tool="monetization"><div class="tool-icon">◈</div><h3>Monetization Guide</h3><p>Understand policies and eligibility</p></button>
+    <button class="tool" data-tool="ideas"><div class="tool-icon">✧</div><h3>Content Ideas</h3><p>Fresh ideas for your next post</p></button>
+    <button class="tool" data-tool="content"><div class="tool-icon">✦</div><h3>AI Content Generator</h3><p>Draft content from a topic and goal</p></button>
+    <button class="tool" data-tool="thumbnail"><div class="tool-icon">▧</div><h3>Thumbnail Prompt Maker</h3><p>Create a detailed image-generation prompt</p></button>
+    <button class="tool" data-tool="analytics"><div class="tool-icon">▥</div><h3>Social Analytics</h3><p>Review stats you enter and get insights</p></button>
+    <button class="tool" data-tool="calendar"><div class="tool-icon">▦</div><h3>Content Calendar</h3><p>Build a simple weekly posting plan</p></button>
+    <button class="tool" data-tool="crosspost"><div class="tool-icon">⇄</div><h3>Multi-platform Post</h3><p>Adapt one idea for multiple platforms</p></button>
+  </section>
+  <div class="section-head"><div><h2>Smart growth suggestions</h2><p>Platform-aware ideas to help you plan responsibly.</p></div></div>
+  <section class="features">
+    <div class="feature">🎯<b>Choose the right format</b><p>Use vertical short videos for Reels, Shorts and TikTok; use platform-native formats where they fit.</p></div>
+    <div class="feature">🗓️<b>Build a posting routine</b><p>Plan a realistic schedule, review analytics weekly and improve based on audience response.</p></div>
+    <div class="feature">🛡️<b>Grow authentically</b><p>Publish original work, respect copyright and avoid fake followers, spam or engagement manipulation.</p></div>
+  </section>
+
+  <div class="section-head" id="workspace"><div><h2>Creator workspace</h2><p>Describe your content and generate a starter result.</p></div><span class="pill">DEMO MODE</span></div>
+  <section class="workspace">
+    <div class="panel">
+      <h3 id="formTitle">YouTube Assistant</h3><p class="sub" id="formSub">Create a title, description and tags for your video.</p>
+      <div class="field"><label for="topic">Your topic or video idea</label><textarea id="topic" placeholder="Example: A funny cat tries to steal a sandwich..."></textarea></div>
+      <div class="field"><label for="audience">Target audience</label><select id="audience"><option>General audience</option><option>USA audience</option><option>Bangladesh audience</option><option>Beginner creators</option></select></div>
+      <div class="field"><label for="tone">Content style</label><select id="tone"><option>Friendly and engaging</option><option>Funny and energetic</option><option>Professional and informative</option><option>Simple and educational</option></select></div>
+      <div id="analyticsFields" hidden>
+        <div class="field"><label for="views">Views / Impressions</label><input id="views" type="number" min="0" placeholder="Example: 1200"></div>
+        <div class="field"><label for="likes">Likes</label><input id="likes" type="number" min="0" placeholder="Example: 85"></div>
+        <div class="field"><label for="comments">Comments</label><input id="comments" type="number" min="0" placeholder="Example: 12"></div>
+        <div class="field"><label for="shares">Shares</label><input id="shares" type="number" min="0" placeholder="Example: 8"></div>
+      </div>
+      <button class="generate" id="generate">✦ Generate with Gemini AI</button>
+    </div>
+    <div class="panel">
+      <h3>Your result</h3><p class="sub">Your generated draft will appear here. Review it before publishing.</p>
+      <div class="output empty" id="output">✦<br>Your result will appear here.</div>
+      <div class="output-actions"><button class="small-btn" id="copy" disabled>Copy result</button></div>
+    </div>
+  </section>
+
+  <div class="section-head" id="features"><div><h2>Built for creators</h2><p>Useful tools in one clean workspace.</p></div></div>
+  <section class="features">
+    <div class="feature">⚡<b>Fast content workflow</b><p>Turn a rough idea into a first draft in a few steps.</p></div>
+    <div class="feature">🌐<b>Creator-focused guidance</b><p>Get practical explanations for social platform policies.</p></div>
+    <div class="feature">✍️<b>Ready-to-edit drafts</b><p>Copy, refine and adapt content to your own voice.</p></div>
+  </section>
+  <div class="notice"><b>Setup note:</b> Live content generation uses Gemini through a secure server-side API. It will work after deployment and adding the GEMINI_API_KEY environment variable. Analytics remains a local calculation. This website does not connect to or publish directly on social accounts, and it cannot guarantee followers, views or monetization.</div>
+  <footer class="footer"><span>© 2026 Social Media AI. All rights reserved.</span><span>Creator tools • English edition • Gemini-ready v4.0</span></footer>
+</main>
+</div>
+<script>
+const configs={
+ youtube:{title:"YouTube Assistant",sub:"Create a title, description and tags for your video."},
+ facebook:{title:"Facebook Assistant",sub:"Draft an engaging Facebook post or Reel caption."},
+ instagram:{title:"Instagram Assistant",sub:"Create an Instagram caption, Reel hook or bio idea."},
+ tiktok:{title:"TikTok Assistant",sub:"Create a short-video hook, caption and content angle."},
+ x:{title:"X (Twitter) Assistant",sub:"Draft a concise post or a multi-post thread."},
+ linkedin:{title:"LinkedIn Assistant",sub:"Create a professional post for your network."},
+ pinterest:{title:"Pinterest Assistant",sub:"Write a searchable Pin title and description."},
+ snapchat:{title:"Snapchat Assistant",sub:"Create a Spotlight idea or short Story caption."},
+ threads:{title:"Threads Assistant",sub:"Write a conversational post that invites replies."},
+ telegram:{title:"Telegram Assistant",sub:"Draft a clear channel post or announcement."},
+ whatsapp:{title:"WhatsApp Assistant",sub:"Write a concise WhatsApp Business update."},
+ script:{title:"Video Script Writer",sub:"Build a short video script with a strong opening."},
+ hashtags:{title:"Hashtag Generator",sub:"Suggest topic-relevant hashtags for your post."},
+ monetization:{title:"Monetization Guide",sub:"Describe your question about platform monetization policies."},
+ ideas:{title:"Content Ideas",sub:"Get practical content ideas based on your niche."},
+ content:{title:"AI Content Generator",sub:"Turn a topic and goal into an editable content draft."},
+ thumbnail:{title:"Thumbnail Prompt Maker",sub:"Create a detailed prompt for an image-generation tool."},
+ analytics:{title:"Social Analytics",sub:"Enter your own performance numbers for a basic review."},
+ calendar:{title:"Content Calendar",sub:"Create a simple weekly publishing plan."},
+ crosspost:{title:"Multi-platform Post Generator",sub:"Adapt one topic into drafts for several social platforms."}
+};
+let selected="youtube",latest="";
+const buttons=[...document.querySelectorAll(".tool")];
+buttons.forEach(b=>b.addEventListener("click",()=>{
+  buttons.forEach(x=>x.classList.remove("active"));b.classList.add("active");
+  selected=b.dataset.tool;document.querySelector("#formTitle").textContent=configs[selected].title;
+  document.querySelector("#formSub").textContent=configs[selected].sub;
+  document.querySelector("#analyticsFields").hidden = selected!=="analytics";
+  document.querySelector("#generate").textContent = selected==="analytics" ? "Analyze my stats" : "✦ Generate content";
+  document.querySelector("#output").className="output empty";document.querySelector("#output").textContent="✦\nYour result will appear here.";
+  document.querySelector("#copy").disabled=true;
+  document.querySelector("#workspace").scrollIntoView({behavior:"smooth",block:"start"});
+}));
+function clean(s){return s.trim().replace(/\s+/g," ")}
+function generateDemo(){
+ const topic=clean(document.querySelector("#topic").value),aud=document.querySelector("#audience").value,tone=document.querySelector("#tone").value;
+ if(!topic){alert("Please enter your topic or video idea first.");return}
+ const short=topic.length>90?topic.slice(0,87)+"...":topic;
+ let result="";
+ if(selected==="youtube") result=`YOUTUBE TITLE\n${short} | You Won't Want to Miss This!\n\nDESCRIPTION\nIn this video, we explore ${topic}. Watch until the end and share your thoughts in the comments!\n\nCALL TO ACTION\nSubscribe for more videos and turn on notifications.\n\nSUGGESTED TAGS\n${topic.toLowerCase().replace(/[^\w\s]/g,"").split(" ").filter(Boolean).slice(0,5).join(", ")}, creator tips, shorts, video content`;
+ if(selected==="facebook") result=`FACEBOOK POST\n✨ ${short}\n\nWhat do you think? Share your thoughts in the comments. Follow the page for more content!\n\nNOTE\nAdapt the wording to match your page and audience before posting.`;
+ if(selected==="instagram") result=`INSTAGRAM CAPTION
+✨ ${short}
+
+Save this post for later and share it with someone who may enjoy it.
+
+SUGGESTED HASHTAGS
+#Instagram #Reels #CreatorCommunity
+
+TIP
+Use a strong visual opening and add accessible captions to your Reel.`;
+ if(selected==="tiktok") result=`TIKTOK VIDEO STARTER
+HOOK
+“Stop scrolling — here's something about ${short}!”
+
+VIDEO IDEA
+Show the most interesting moment first, then explain the idea in a quick sequence.
+
+CAPTION
+Would you try this? Follow for more!
+
+TIP
+Use relevant sounds and trends only when they fit your content.`;
+ if(selected==="x") result=`X POST DRAFT
+${short}
+
+What's your take? Reply and share your perspective.
+
+THREAD IDEA
+1. Introduce the topic.
+2. Share the most useful point.
+3. Give an example.
+4. End with a question.
+
+TIP
+Keep the opening clear and check current character limits for your format.`;
+ if(selected==="linkedin") result=`LINKEDIN POST
+One thing worth discussing: ${short}
+
+Share a useful lesson, explain why it matters and invite thoughtful discussion.
+
+What has your experience been?
+
+TIP
+Add a real example from your work or learning before publishing.`;
+ if(selected==="pinterest") result=`PINTEREST PIN DRAFT
+PIN TITLE
+${short} | Ideas and Inspiration
+
+PIN DESCRIPTION
+Explore this idea: ${topic}. Save this Pin for future reference.
+
+TIP
+Use a clear vertical image and descriptive keywords that match the Pin.`;
+ if(selected==="snapchat") result=`SNAPCHAT STORY / SPOTLIGHT IDEA
+OPENING
+“Here's a quick look at ${short}.”
+
+STORY SEQUENCE
+1. Show the subject immediately.
+2. Add one short explanation.
+3. Finish with a simple question or takeaway.`;
+ if(selected==="threads") result=`THREADS POST DRAFT
+I've been thinking about ${short}.
+
+What's one thing people often misunderstand about this? I'd love to hear different perspectives.
+
+TIP
+Start genuine conversations. Avoid repetitive engagement bait.`;
+ if(selected==="telegram") result=`TELEGRAM CHANNEL POST
+📢 UPDATE
+
+${short}
+
+Here's what you need to know: [add your key details here].
+
+Stay tuned for more updates.
+
+TIP
+Keep announcements useful, accurate and easy to scan.`;
+ if(selected==="whatsapp") result=`WHATSAPP BUSINESS UPDATE
+Hello! 👋
+
+${short}
+
+For details, reply to this message. Thank you for staying connected!
+
+TIP
+Send updates only to people who have agreed to receive them.`;
+ if(selected==="script") result=`SHORT VIDEO SCRIPT\n\nHOOK (0–3 sec)\n“Wait until you see this!”\n\nMAIN STORY\nToday we're talking about ${topic}. Show the most interesting moment first, then explain what happens in a clear and entertaining way.\n\nENDING\n“What would you do? Tell us in the comments and follow for more!”`;
+ if(selected==="hashtags") result=`HASHTAG IDEAS\n#${topic.split(" ")[0].replace(/[^\w]/g,"")}\n#ContentCreator\n#SocialMedia\n#CreatorCommunity\n#VideoIdeas\n#ShortVideos\n#${aud.replace(/\s/g,"")}\n\nTip: Choose only hashtags that accurately describe your post.`;
+ if(selected==="monetization") result=`MONETIZATION CHECKLIST\n\nYour question: ${topic}\n\n1. Open the official monetization area in your Facebook or YouTube account.\n2. Check current eligibility requirements for your country and account.\n3. Review policy warnings, copyright status and original-content requirements.\n4. Read any restrictions shown in your account dashboard.\n5. Use the platform's official help centre if anything is unclear.\n\nImportant: Requirements change. This demo cannot inspect your account or confirm eligibility.`;
+ if(selected==="content") result=`AI CONTENT DRAFT
+TOPIC
+${topic}
+
+OPENING
+“Here is something worth knowing about ${short}.”
+
+MAIN MESSAGE
+Introduce the topic, explain its most useful point, and add a concrete example your audience can relate to.
+
+CALL TO ACTION
+Ask your audience to share their experience or save the post.
+
+EDITOR'S NOTE
+Add your own facts, examples and voice before publishing.`;
+ if(selected==="thumbnail") result=`THUMBNAIL IMAGE PROMPT
+Create a professional, high-contrast social video thumbnail about: ${topic}.
+
+COMPOSITION
+One clear main subject, expressive visual storytelling, uncluttered background, strong foreground-background separation, and space for a short headline.
+
+STYLE
+${tone}; polished creator aesthetic; readable on a mobile screen; 16:9 landscape format.
+
+TEXT SUGGESTION
+"${short.slice(0,35).toUpperCase()}"
+
+NOTE
+Paste this prompt into an image-generation tool. This website demo does not create the image itself.`;
+ if(selected==="analytics") {
+   const views=Math.max(0,Number(document.querySelector("#views").value)||0);
+   const likes=Math.max(0,Number(document.querySelector("#likes").value)||0);
+   const comments=Math.max(0,Number(document.querySelector("#comments").value)||0);
+   const shares=Math.max(0,Number(document.querySelector("#shares").value)||0);
+   const engagement=views ? ((likes+comments+shares)/views*100).toFixed(2) : "0.00";
+   result=`BASIC PERFORMANCE REVIEW
+TOPIC / PLATFORM
+${topic}
+
+YOUR NUMBERS
+Views / Impressions: ${views}
+Likes: ${likes}
+Comments: ${comments}
+Shares: ${shares}
+Interactions per view: ${engagement}%
+
+SUGGESTIONS
+${views===0?"Enter a non-zero view or impression count for a meaningful rate.":"Compare this result with your previous posts using the same time window."}
+${shares>likes?"Your shares are higher than likes; review what made this post useful to share.":"Test a clearer opening and a specific audience question."}
+Review retention, reach and audience data in the platform's official analytics dashboard too.
+
+NOTE
+This is a simple calculation from numbers you entered, not a live account connection.`;
+ }
+ if(selected==="calendar") result=`SAMPLE WEEKLY CONTENT CALENDAR
+TOPIC: ${topic}
+
+MONDAY — Educational tip
+TUESDAY — Short story or behind-the-scenes
+WEDNESDAY — Quick tutorial
+THURSDAY — Audience question or poll
+FRIDAY — Entertaining short video
+SATURDAY — Community highlight
+SUNDAY — Review analytics and plan next week
+
+Keep the schedule realistic. Adjust formats and frequency for each platform and your available time.`;
+ if(selected==="crosspost") result=`MULTI-PLATFORM CONTENT STARTER
+CORE IDEA
+${topic}
+
+YOUTUBE SHORTS
+Create a short vertical video with a clear hook and useful payoff.
+
+INSTAGRAM REELS
+Use a strong visual opening, concise caption and relevant hashtags.
+
+TIKTOK
+Lead with the most interesting moment and use platform-appropriate editing.
+
+FACEBOOK
+Adapt the idea into a Reel or a post that invites meaningful discussion.
+
+LINKEDIN
+If relevant to a professional audience, focus on a lesson or practical insight.
+
+IMPORTANT
+Do not publish identical copy everywhere by default. Adapt length, tone, format, music rights and platform rules before posting.`;
+ if(selected==="ideas") result=`CONTENT IDEAS FOR: ${topic}\n\n1. A quick beginner-friendly explainer.\n2. Three surprising facts about the topic.\n3. A short story with a strong opening hook.\n4. Common mistakes and how to avoid them.\n5. A question-led video that invites comments.\n6. A behind-the-scenes or process video.\n\nAudience: ${aud}\nStyle: ${tone}`;
+ latest=result;const out=document.querySelector("#output");out.className="output";out.textContent=result;document.querySelector("#copy").disabled=false;
+}
+
+async function generate(){
+  if(selected==="analytics"){ generateDemo(); return; }
+  const topic=clean(document.querySelector("#topic").value);
+  if(!topic){alert("Please enter your topic or video idea first.");return}
+  const button=document.querySelector("#generate");
+  const output=document.querySelector("#output");
+  const status=document.querySelector("#aiStatus");
+  const payload={
+    tool:selected,
+    toolTitle:configs[selected].title,
+    topic,
+    audience:document.querySelector("#audience").value,
+    tone:document.querySelector("#tone").value
+  };
+  button.disabled=true;
+  button.textContent="✦ Creating with AI…";
+  output.className="output";
+  output.textContent="Generating your draft with Gemini AI. Please wait…";
+  status.textContent="● Connecting to secure AI backend…";
+  try{
+    const response=await fetch("/api/generate",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(payload)
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
+    if(!data.text) throw new Error("The AI returned an empty response. Please try again.");
+    latest=data.text;
+    output.textContent=latest;
+    output.className="output";
+    document.querySelector("#copy").disabled=false;
+    status.textContent="● Gemini AI connected — draft generated.";
+  }catch(error){
+    output.textContent="LIVE AI IS NOT CONNECTED YET\n\n"+(error.message||"Could not reach the AI service.")+"\n\nTo activate it, deploy this project to Vercel and add GEMINI_API_KEY in Project Settings → Environment Variables. Do not paste your API key into this HTML file.";
+    output.className="output";
+    document.querySelector("#copy").disabled=false;
+    latest=output.textContent;
+    status.textContent="● Backend setup required — your API key stays private on the server.";
+  }finally{
+    button.disabled=false;
+    button.textContent=selected==="analytics" ? "Analyze my stats" : "✦ Generate with Gemini AI";
+  }
+}
+document.querySelector("#generate").addEventListener("click",generate);
+document.querySelector("#copy").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText(latest);document.querySelector("#copy").textContent="Copied!";setTimeout(()=>document.querySelector("#copy").textContent="Copy result",1500)}
+ catch(e){alert("Copy is unavailable in this browser. Please select and copy the result manually.")}
+});
+</script>
+</body>
+</html>
